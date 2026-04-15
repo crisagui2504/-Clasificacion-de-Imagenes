@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!--
+        Esta vista es la pantalla principal de la aplicación.
+        Para qué sirve:
+        1) Mostrar el objetivo del proyecto.
+        2) Permitir carga de imágenes.
+        3) Documentar las actividades A-J del plan PERT-CPM.
+        Cómo funciona:
+        El formulario envía archivos a /upload por POST multipart/form-data.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de IA - Clasificacion de Imagenes con CNN</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            line-height: 1.45;
+        }
+        .card {
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 18px;
+            background: #fafafa;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #efefef;
+        }
+    </style>
+</head>
+<body>
+    <!-- Título general del sistema de clasificación -->
+    <h1>Clasificacion de Imagenes con Redes Neuronales Convolucionales (CNN)</h1>
+
+    <div class="card">
+        <!-- Resumen funcional del proyecto -->
+        <h2>Objetivo del proyecto</h2>
+        <p>
+            Desarrollar un modelo de clasificacion de imagenes mediante CNN y entregar un modelo
+            entrenado, documentado y listo para pruebas.
+        </p>
+    </div>
+
+    <div class="card">
+        <!-- Formulario para seleccionar una o varias imágenes -->
+        <h2>Subir imagenes para prediccion</h2>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="files[]" multiple>
+            <input type="submit" value="Clasificar">
+        </form>
+    </div>
+
+    <div class="card">
+        <!-- Tabla informativa del desglose de actividades del proyecto -->
+        <h2>Actividades del proyecto (A-J)</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Actividad</th>
+                <th>Descripcion</th>
+            </tr>
+            <tr><td>A</td><td>Definicion del problema y requisitos</td><td>Especificacion del alcance, metricas y restricciones.</td></tr>
+            <tr><td>B</td><td>Recoleccion de datos</td><td>Obtencion de dataset de imagenes etiquetadas.</td></tr>
+            <tr><td>C</td><td>Preprocesamiento y aumento de datos</td><td>Limpieza, normalizacion y aumentacion (rotacion, escalado).</td></tr>
+            <tr><td>D</td><td>Seleccion de arquitectura</td><td>Eleccion de modelo base (ResNet, EfficientNet, etc.).</td></tr>
+            <tr><td>E</td><td>Implementacion del modelo</td><td>Codificacion en framework (TensorFlow/PyTorch).</td></tr>
+            <tr><td>F</td><td>Entrenamiento inicial</td><td>Entrenamiento por un numero definido de epocas.</td></tr>
+            <tr><td>G</td><td>Ajuste de hiperparametros</td><td>Optimizacion (learning rate, batch size, etc.).</td></tr>
+            <tr><td>H</td><td>Entrenamiento final</td><td>Entrenamiento completo con mejores parametros.</td></tr>
+            <tr><td>I</td><td>Evaluacion y validacion</td><td>Pruebas con conjunto de test y analisis de metricas.</td></tr>
+            <tr><td>J</td><td>Documentacion y presentacion</td><td>Informe tecnico, notebook y presentacion final.</td></tr>
+        </table>
+    </div>
+</body>
+</html>

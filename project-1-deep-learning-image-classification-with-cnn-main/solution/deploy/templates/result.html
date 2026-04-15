@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!--
+        Esta vista muestra los resultados de inferencia del modelo.
+        Para qué sirve:
+        Presentar cada imagen cargada junto con su probabilidad por clase.
+        Cómo funciona:
+        Flask envía "results" y "class_names"; Jinja recorre esos datos
+        y genera una tabla por imagen.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - Clasificacion con CNN</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+        }
+        table {
+            width: 60%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #000;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #efefef;
+        }
+        .image-result {
+            margin-bottom: 26px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado de la pantalla de resultados -->
+    <h1>Resultados de la Prediccion</h1>
+    {% for filename, predictions in results %}
+    <div class="image-result">
+        <!-- Nombre de archivo y previsualización de la imagen subida -->
+        <h2>Imagen cargada: {{ filename }}</h2>
+        <img src="{{ url_for('send_file', filename=filename) }}" alt="Imagen cargada" style="width:300px;">
+
+        <h3>Probabilidades por clase</h3>
+        <!--
+            Tabla de salida del modelo:
+            i = índice de clase (0-9),
+            class_names[i] = etiqueta en español,
+            predictions[0][i] = probabilidad para esa clase.
+        -->
+        <table>
+            <tr>
+                <th>Clase</th>
+                <th>Nombre de clase</th>
+                <th>Probabilidad</th>
+            </tr>
+            {% for i in range(10) %}
+            <tr>
+                <td>{{ i }}</td>
+                <td>{{ class_names[i] }}</td>
+                <td>{{ "%.2f" | format(predictions[0][i] * 100) }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endfor %}
+
+    <!-- Regresa al formulario para cargar más imágenes -->
+    <a href="/">Cargar mas imagenes</a>
+</body>
+</html>
