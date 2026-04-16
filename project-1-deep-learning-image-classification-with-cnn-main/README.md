@@ -43,6 +43,3 @@ En este proyecto se construye un modelo de Red Neuronal Convolucional (CNN) para
 4. Archivos necesarios para reproducibilidad (`requirements.txt`, `README.md`, etc.)
 5. Presentacion
 
-## Nota
-
-La calificacion minima aprobatoria es de 70 puntos.
